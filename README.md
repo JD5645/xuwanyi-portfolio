@@ -4,6 +4,8 @@
 
 一个无构建、无外部依赖的单页作品集：纯 HTML + 内联 CSS/JS，字体与作品图全部本地化，克隆后双击 `index.html` 即可离线查看。
 
+**在线访问：<https://xuwanyi-portfolio.pages.dev>**
+
 ## 本地查看
 
 - 直接双击 `index.html`；或 `python -m http.server 8000` 后访问 `http://localhost:8000`

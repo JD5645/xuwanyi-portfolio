@@ -1,0 +1,9 @@
+# 静态资源长缓存（文件名不带 hash，7 天足够）
+/assets/*
+  Cache-Control: public, max-age=604800
+
+# HTML 始终回源校验，保证更新即时生效
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate

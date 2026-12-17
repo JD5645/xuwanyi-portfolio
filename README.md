@@ -9,6 +9,14 @@
 - 直接双击 `index.html`；或 `python -m http.server 8000` 后访问 `http://localhost:8000`
 - GitHub Pages：仓库 Settings → Pages → Source 选 `main` 分支根目录即可（已带 `.nojekyll`）
 
+## 部署
+
+- **Cloudflare Pages（GitHub 集成，与 `tie-lei-design-portfolio` 同一方式）**
+  - 仓库：`JD5645/xuwanyi-portfolio`，生产分支 `main`
+  - Build command：`node build.mjs`，Output directory：`dist`
+  - 推送 `main` 即自动构建上线：<https://xuwanyi-portfolio.pages.dev>
+- 本地复现产物：`node build.mjs` 后查看 `dist/`
+
 ## 内容结构
 
 | 区块 | 内容 |
@@ -31,10 +39,13 @@
 ## 目录
 
 ```
-index.html            单文件页面（HTML + 内联 CSS/JS，约 78KB）
+index.html            单文件页面（HTML + 内联 CSS/JS，约 79KB）
+build.mjs             Cloudflare Pages 构建脚本（复制到 dist/）
+package.json          npm run build -> node build.mjs
+_headers              静态资源缓存头（Pages 读取）
 assets/
   avatar.png
-  slices/             作品图 36 张（详情长图为 1200×21000~30000px 超长图）
+  slices/             作品图 36 张（6 张详情页超长图为 1230×21000~30000px 的 JPEG）
   fonts/              Nunito / Noto Sans SC 本地 woff2 子集 + fonts.css
 .nojekyll
 ```
@@ -43,4 +54,4 @@ assets/
 
 - 页面由许婉仪作品集原站 1:1 本地化而来，并做了首屏视觉锚点、层级梯度、滚动揭示、灯箱键盘操作与缩略图对齐等优化。
 - 全部文案、图片与作品版权归许婉仪所有，仅供作品展示。
-- 仓库体积约 190MB，主要来自 6 张详情页超长 PNG（单张 13–28MB）。
+- 仓库体积约 86MB。六张详情页超长图以 JPEG（quality 92、4:4:4）存储，合计约 29.6MB，较原始 PNG（135MB）缩小 4.6 倍，并满足 Cloudflare Pages 单文件 25MiB 上限；原始 PNG 保留在仓库历史提交 `267619b` 中。

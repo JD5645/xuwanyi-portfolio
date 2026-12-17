@@ -1,0 +1,11 @@
+{
+  "name": "xuwanyi-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
